@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>We've moved · Wells Flights Scheduler</title>
+  <meta name="description" content="Guyana WELLS Logistics has moved to Wells Flights Scheduler." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚁</text></svg>" />
+  <style>
+    :root {
+      --green: #32cd32;
+      --ink: #eaf6ff;
+      --muted: #9fb7c9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #050b1a 0%, #0b1f3a 45%, #1d3f5e 68%, #0a2238 100%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    /* ---------- scene ---------- */
+    .scene { position: fixed; inset: 0; pointer-events: none; }
+    .scene.front { z-index: 2; }
+    .scene svg { width: 100%; height: 100%; display: block; }
+
+    .stars circle { fill: #fff; animation: twinkle 4s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .2; } }
+
+    .heli-path { animation: fly 16s linear infinite; }
+    @keyframes fly {
+      0%   { transform: translate(-260px, 150px); }
+      100% { transform: translate(1700px, 60px); }
+    }
+    .heli-bob { animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(-1.5deg); } }
+    .rotor { transform-box: fill-box; transform-origin: center; animation: spin .18s linear infinite; }
+    @keyframes spin { from { transform: scaleX(1); } 50% { transform: scaleX(.08); } to { transform: scaleX(1); } }
+    .tail-rotor { transform-box: fill-box; transform-origin: center; animation: tspin .12s linear infinite; }
+    @keyframes tspin { to { transform: rotate(360deg); } }
+    .beacon { animation: blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .flare { transform-box: fill-box; transform-origin: bottom center; animation: flicker .5s ease-in-out infinite alternate; }
+    @keyframes flicker { to { transform: scaleY(1.25) scaleX(.85); opacity: .85; } }
+
+    .wave { animation: drift 9s linear infinite; }
+    .wave.w2 { animation-duration: 14s; animation-direction: reverse; opacity: .6; }
+    @keyframes drift { to { transform: translateX(-400px); } }
+
+    /* ---------- card ---------- */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, calc(100vw - 32px));
+      padding: 44px 40px 36px;
+      border-radius: 22px;
+      background: rgba(8, 20, 38, .55);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      text-align: center;
+      animation: rise .9s cubic-bezier(.2, .8, .2, 1) both;
+      margin-top: -8vh;
+    }
+    @keyframes rise { from { transform: translateY(24px); } }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--green);
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(50, 205, 50, .1); border: 1px solid rgba(50, 205, 50, .35);
+    }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 0 rgba(50, 205, 50, .7); animation: ping 1.8s infinite;
+    }
+    @keyframes ping { 70% { box-shadow: 0 0 0 10px rgba(50, 205, 50, 0); } 100% { box-shadow: 0 0 0 0 rgba(50, 205, 50, 0); } }
+
+    h1 {
+      margin: 22px 0 12px;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #7dffb0, var(--green) 50%, #2fd3ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 1.02rem; }
+    p strong { color: var(--ink); font-weight: 600; }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 28px; padding: 15px 28px;
+      border-radius: 14px;
+      font-weight: 700; font-size: 1.05rem; text-decoration: none;
+      color: #04210b;
+      background: linear-gradient(135deg, #7dffb0, var(--green));
+      box-shadow: 0 10px 30px rgba(50, 205, 50, .35);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(50, 205, 50, .5); }
+    .cta svg { transition: transform .15s ease; }
+    .cta:hover svg { transform: translateX(4px); }
+
+    .url {
+      display: block; margin-top: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem;
+      color: #7fd3ff; text-decoration: none; word-break: break-all;
+    }
+    .url:hover { text-decoration: underline; }
+
+    .note {
+      margin-top: 26px; padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, .1);
+      font-size: .88rem;
+    }
+    .note b { color: var(--green); font-weight: 600; }
+
+    footer {
+      position: fixed; bottom: 14px; left: 0; right: 0; z-index: 1;
+      text-align: center; font-size: .75rem; color: rgba(234, 246, 255, .45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { animation: none !important; }
+      .heli-path { transform: translate(1050px, 190px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fffbe6" />
+          <stop offset="60%" stop-color="#ffe9a8" />
+          <stop offset="100%" stop-color="#ffe9a8" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14365a" />
+          <stop offset="100%" stop-color="#04101f" />
+        </linearGradient>
+        <radialGradient id="rigGlow"><stop offset="0%" stop-color="#ffb347" stop-opacity=".35" /><stop offset="100%" stop-color="#ffb347" stop-opacity="0" /></radialGradient>
+        <linearGradient id="flameGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#ffdf6b" />
+          <stop offset="60%" stop-color="#ff8a1f" />
+          <stop offset="100%" stop-color="#ff3d00" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- stars -->
+      <g class="stars">
+        <circle cx="80" cy="60" r="1.4" /><circle cx="210" cy="140" r="1" style="animation-delay:1s" />
+        <circle cx="340" cy="40" r="1.6" style="animation-delay:2s" /><circle cx="470" cy="190" r="1" />
+        <circle cx="560" cy="90" r="1.2" style="animation-delay:.5s" /><circle cx="690" cy="30" r="1" style="animation-delay:3s" />
+        <circle cx="820" cy="150" r="1.5" style="animation-delay:1.5s" /><circle cx="960" cy="70" r="1" />
+        <circle cx="1040" cy="210" r="1.2" style="animation-delay:2.5s" /><circle cx="1180" cy="40" r="1.4" style="animation-delay:.8s" />
+        <circle cx="1300" cy="170" r="1" style="animation-delay:3.4s" /><circle cx="1390" cy="90" r="1.6" />
+        <circle cx="140" cy="260" r="1" style="animation-delay:1.2s" /><circle cx="400" cy="300" r="1.1" style="animation-delay:2.2s" />
+        <circle cx="900" cy="280" r="1" style="animation-delay:.3s" /><circle cx="1250" cy="300" r="1.2" style="animation-delay:1.8s" />
+      </g>
+
+      <!-- moon -->
+      <circle cx="1180" cy="150" r="110" fill="url(#moon)" opacity=".35" />
+      <circle cx="1180" cy="150" r="46" fill="#fff6d6" />
+      <circle cx="1165" cy="138" r="8" fill="#efe2b5" /><circle cx="1196" cy="168" r="5" fill="#efe2b5" />
+
+      <!-- sea -->
+      <rect x="0" y="640" width="1440" height="260" fill="url(#sea)" />
+      <!-- moon reflection -->
+      <g fill="#fff6d6" opacity=".35">
+        <rect x="1150" y="660" width="60" height="3" rx="1.5" /><rect x="1140" y="690" width="80" height="2" rx="1" />
+        <rect x="1160" y="720" width="40" height="2" rx="1" /><rect x="1130" y="760" width="100" height="2" rx="1" />
+      </g>
+
+      <!-- offshore rig -->
+      <g transform="translate(180 440)">
+        <!-- rig light on the water -->
+        <ellipse cx="130" cy="232" rx="190" ry="26" fill="url(#rigGlow)" />
+        <!-- legs -->
+        <g stroke="#0e1a2b" stroke-width="10">
+          <line x1="20" y1="140" x2="10" y2="230" /><line x1="240" y1="140" x2="250" y2="230" />
+          <line x1="90" y1="140" x2="88" y2="230" /><line x1="170" y1="140" x2="172" y2="230" />
+        </g>
+        <g stroke="#0e1a2b" stroke-width="3">
+          <line x1="14" y1="180" x2="246" y2="180" /><line x1="20" y1="150" x2="88" y2="210" />
+          <line x1="240" y1="150" x2="172" y2="210" />
+        </g>
+        <!-- deck -->
+        <rect x="0" y="110" width="260" height="34" fill="#132338" />
+        <rect x="0" y="110" width="260" height="4" fill="#ffb347" opacity=".7" />
+        <!-- modules -->
+        <rect x="10" y="70" width="90" height="40" fill="#1a2d47" />
+        <rect x="104" y="84" width="60" height="26" fill="#17283f" />
+        <g fill="#ffd27a"><rect x="18" y="80" width="8" height="5" /><rect x="34" y="80" width="8" height="5" /><rect x="50" y="92" width="8" height="5" /><rect x="70" y="80" width="8" height="5" /><rect x="114" y="92" width="6" height="4" /><rect x="138" y="92" width="6" height="4" /></g>
+        <!-- derrick -->
+        <g stroke="#1d3150" stroke-width="3" fill="none">
+          <path d="M170 110 L196 -20 L222 110" /><path d="M176 80 L216 80 M181 50 L211 50 M186 20 L206 20" />
+          <path d="M176 80 L211 50 L186 20 M216 80 L181 50 L206 20" />
+        </g>
+        <circle class="beacon" cx="196" cy="-24" r="4" fill="#ff3b3b" />
+        <!-- helideck -->
+        <rect x="-40" y="100" width="70" height="8" fill="#1f3554" />
+        <text x="-5" y="98" font-size="10" font-weight="700" fill="#32cd32" text-anchor="middle" font-family="sans-serif">H</text>
+        <!-- flare boom -->
+        <line x1="260" y1="120" x2="330" y2="40" stroke="#1d3150" stroke-width="4" />
+        <path class="flare" d="M322 40 Q330 0 336 -12 Q344 6 340 40 Z" fill="url(#flameGrad)" />
+      </g>
+
+      <!-- waves -->
+      <g fill="none" stroke="#2c5a86" stroke-width="2" stroke-linecap="round">
+        <path class="wave" d="M0 700 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+        <path class="wave w2" d="M-400 760 q50 -8 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+        <path class="wave" style="animation-duration:12s" d="M0 830 q50 -12 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
+      </g>
+
+    </svg>
+  </div>
+
+  <div class="scene front" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- helicopter -->
+      <g class="heli-path">
+        <g class="heli-bob">
+          <!-- searchlight -->
+          <path d="M150 62 L260 300 L60 300 Z" fill="#fff8d0" opacity=".06" />
+          <!-- tail boom -->
+          <path d="M40 40 L-70 30 L-70 38 L40 54 Z" fill="#c9d6e3" />
+          <rect x="-82" y="14" width="8" height="30" rx="3" fill="#a9bacb" />
+          <g class="tail-rotor"><rect x="-90" y="26" width="24" height="4" rx="2" fill="#6f8399" /><rect x="-80" y="16" width="4" height="24" rx="2" fill="#6f8399" /></g>
+          <!-- body -->
+          <path d="M30 22 Q60 6 120 14 Q170 22 176 48 Q178 66 150 70 L50 70 Q26 68 26 46 Z" fill="#eef4fa" />
+          <path d="M30 46 L176 52 Q176 66 150 70 L50 70 Q28 68 30 46 Z" fill="#32cd32" />
+          <!-- window -->
+          <path d="M126 20 Q160 26 170 46 L128 44 Z" fill="#7fd3ff" opacity=".9" />
+          <rect x="70" y="26" width="20" height="14" rx="3" fill="#7fd3ff" opacity=".85" />
+          <rect x="96" y="26" width="20" height="14" rx="3" fill="#7fd3ff" opacity=".85" />
+          <!-- mast + skids -->
+          <rect x="96" y="2" width="8" height="12" fill="#8ea2b7" />
+          <g stroke="#8ea2b7" stroke-width="4" stroke-linecap="round">
+            <line x1="70" y1="70" x2="64" y2="86" /><line x1="140" y1="70" x2="146" y2="86" />
+            <path d="M40 88 L170 88 Q182 88 186 80" fill="none" />
+          </g>
+          <!-- main rotor -->
+          <rect class="rotor" x="0" y="-2" width="200" height="5" rx="2.5" fill="#d8e3ee" />
+          <circle class="beacon" cx="34" cy="40" r="3" fill="#ff3b3b" style="animation-delay:.6s" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main class="card">
+    <span class="badge">We've moved</span>
+    <h1>Fly over to <span>Wells&nbsp;Flights Scheduler</span></h1>
+    <p>
+      This web page has been <strong>migrated to a new home</strong>.
+      Please use the link below from now on, and log in with your
+      <strong>existing username and password</strong>.
+    </p>
+
+    <a class="cta" href="https://wells-flights-scheduler.vercel.app/">
+      Open Wells Flights Scheduler
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+    </a>
+    <a class="url" href="https://wells-flights-scheduler.vercel.app/">https://wells-flights-scheduler.vercel.app/</a>
+
+    <p class="note">Tip: <b>update your bookmark</b> so you land on the new app every time.</p>
+  </main>
+
+  <footer>Guyana WELLS Logistics · Wells Flights Scheduler</footer>
+</body>
+</html>
